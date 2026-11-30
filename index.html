@@ -10,7 +10,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Rubén Gallego | Diseño web y soluciones digitales en Cádiz">
   <meta property="og:description" content="Páginas web y soluciones digitales adaptadas a tu negocio. Solicita un presupuesto personalizado sin compromiso.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rubén Gallego | Diseño web y soluciones digitales en Cádiz">
   <meta name="twitter:description" content="Páginas web y soluciones digitales adaptadas a tu negocio.">
   <link rel="icon" type="image/svg+xml" href="rg.svg">
@@ -160,10 +160,17 @@ nav a:hover { color: var(--accent); }
 .skill-grid, .process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .skill-grid article { padding: 1.35rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .skill-grid p, .process li p { margin-top: .5rem; }
-.more-skills { border-bottom: 1px solid var(--line); margin-top: 1rem; }
-.more-skills summary { padding: .85rem 0; color: #ffd1bd; }
-.more-skills dl { display: grid; gap: .7rem; padding-bottom: 1rem; }
-.more-skills dt { font-weight: 700; }
+.skills-head { margin-bottom: 1.65rem; }
+.skill-grid article { display: flex; flex-direction: column; padding: clamp(1rem, 2.25vw, 1.8rem); border-top: 2px solid #a6583b; }
+.skill-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 1rem; border: 1px solid #674635; border-radius: 8px; background: #2e211b; color: #ffad86; font: 1.25rem var(--mono); }
+.skill-grid ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 1rem 0 0; margin-top: auto; }
+.skill-grid li { padding: .2rem .5rem; border: 1px solid #5c473e; border-radius: 5px; color: #f1d5c8; font: .83rem/1.45 var(--mono); overflow-wrap: anywhere; }
+.skill-library { border-bottom: 1px solid var(--line); margin-top: 1.8rem; padding-bottom: 1rem; }
+.skill-library h3 { margin-bottom: .6rem; }
+.skill-library dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; }
+.skill-library dl > div { padding: .75rem 0; border-top: 1px solid var(--line); }
+.skill-library dt { font-weight: 700; margin-bottom: .2rem; }
+.skill-library > p { font-size: .94rem; }
 .training { background: #251d19; }
 .training-grid { display: grid; grid-template-columns: 1fr 2.25fr; gap: 2rem; align-items: start; }
 .training h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 0; }
@@ -176,6 +183,8 @@ nav a:hover { color: var(--accent); }
 .contact .email { display: block; margin: 1.15rem 0 .6rem; overflow-wrap: anywhere; color: #ffb493; text-underline-offset: .25em; }
 form { display: grid; gap: .65rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #584237; border-radius: 10px; background: #181615; }
 form label { font-weight: 650; }
+.reply-field { display: grid; gap: .65rem; }
+form button:disabled { cursor: wait; opacity: .65; }
 form small, .form-note { color: #bdb0a9; font-weight: normal; }
 .form-note { font-size: .9rem; }
 input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #685047; border-radius: 6px; background: #25201d; color: var(--ink); padding: .6rem .7rem; }
@@ -237,6 +246,7 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
   .service-list p, .service-list a { grid-column: 2; }
   .service-list a { justify-self: start; }
   .skill-grid { grid-template-columns: 1fr; }
+  .skill-library dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -245,6 +255,13 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
 
 
 </style>
+  <link rel="canonical" href="https://tittol3e.github.io/ruben-gallego-digital/">
+  <meta property="og:url" content="https://tittol3e.github.io/ruben-gallego-digital/">
+  <meta property="og:image" content="https://tittol3e.github.io/ruben-gallego-digital/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rubén Gallego, diseño web y soluciones digitales en Cádiz">
+  <meta name="twitter:image" content="https://tittol3e.github.io/ruben-gallego-digital/social.png">
 </head>
 <body>
   <a class="skip" href="#principal">Saltar al contenido</a>
@@ -364,15 +381,40 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
     <section class="section competencies" id="competencias" aria-labelledby="skills-title">
       <div class="wrap">
         <p class="eyebrow"><span></span> Competencias digitales</p>
-        <h2 id="skills-title">Tecnología al servicio<br>de tu proyecto<span>.</span></h2>
-        <div class="skill-grid">
-          <article><h3>Programación y entornos</h3><p>Java, HTML, CSS, JavaScript, PHP, NetBeans, Eclipse y Visual Studio Code.</p></article>
-          <article><h3>Inteligencia artificial</h3><p>ChatGPT, Gemini, Copilot, Grok y DeepSeek.</p></article>
-          <article><h3>Bases de datos</h3><p>MySQL y MySQL Workbench.</p></article>
+        <div class="section-head skills-head">
+          <h2 id="skills-title">Qué puedo aportar<br>a tu proyecto<span>.</span></h2>
+          <p>Diseño, desarrollo e integro herramientas según el problema que quieras resolver.</p>
         </div>
-        <details class="more-skills"><summary>Más competencias y herramientas</summary>
-          <dl><div><dt>Diseño gráfico y multimedia</dt><dd>Photoshop, GIMP, Final Cut Pro, Adobe Premiere, Sony Vegas e iMovie.</dd></div><div><dt>Producción de audio</dt><dd>Logic Pro, GarageBand, Ableton y FL Studio (Fruity Loops).</dd></div><div><dt>Software empresarial</dt><dd>SQLPyme y SQLConta.</dd></div><div><dt>Ofimática y nube</dt><dd>Microsoft Office (Word, Excel, PowerPoint, Outlook, Access), Apple iWork (Pages, Numbers, Keynote), Google Drive y Microsoft 365.</dd></div><div><dt>Otras capacidades</dt><dd>Creación de contenido digital y adaptación a nuevas herramientas.</dd></div></dl>
-        </details>
+        <div class="skill-grid">
+          <article>
+            <div class="skill-icon" aria-hidden="true">〈/〉</div>
+            <h3>Desarrollo web y software</h3>
+            <p>Construyo interfaces adaptadas a móvil y herramientas a medida para organizar tareas y consultas.</p>
+            <ul aria-label="Tecnologías de desarrollo"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li></ul>
+          </article>
+          <article>
+            <div class="skill-icon" aria-hidden="true">✦</div>
+            <h3>IA y automatización</h3>
+            <p>Valoro dónde un asistente puede ayudar a redactar, clasificar solicitudes o simplificar una tarea repetitiva.</p>
+            <ul aria-label="Herramientas de IA"><li>ChatGPT</li><li>Gemini</li><li>Copilot</li><li>Grok</li><li>DeepSeek</li></ul>
+          </article>
+          <article>
+            <div class="skill-icon" aria-hidden="true">▤</div>
+            <h3>Digitalización y bases de datos</h3>
+            <p>Estructuro información de productos, clientes o encargos para que resulte más fácil consultarla y actualizarla.</p>
+            <ul aria-label="Herramientas de datos y gestión"><li>MySQL</li><li>MySQL Workbench</li><li>SQLPyme</li><li>SQLConta</li></ul>
+          </article>
+        </div>
+        <div class="skill-library">
+          <h3>Diseño, contenido y herramientas de trabajo</h3>
+          <dl>
+            <div><dt>Diseño y vídeo</dt><dd>Photoshop, GIMP, Final Cut Pro, Adobe Premiere, Sony Vegas e iMovie.</dd></div>
+            <div><dt>Producción de audio</dt><dd>Logic Pro, GarageBand, Ableton y FL Studio (Fruity Loops).</dd></div>
+            <div><dt>Ofimática y nube</dt><dd>Microsoft Office (Word, Excel, PowerPoint, Outlook, Access), Microsoft 365, Apple iWork (Pages, Numbers, Keynote) y Google Drive.</dd></div>
+            <div><dt>Entornos de desarrollo</dt><dd>Visual Studio Code, NetBeans y Eclipse.</dd></div>
+          </dl>
+          <p>También creo contenido digital y adapto las herramientas de trabajo a las necesidades del proyecto.</p>
+        </div>
       </div>
     </section>
     <section class="section training" id="formacion" aria-labelledby="training-title">
@@ -405,9 +447,13 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
           <textarea id="email-fallback" aria-label="Dirección para copiar manualmente" readonly hidden></textarea>
         </div>
         <div>
-          <form id="composer" hidden>
+          <form id="composer" data-formspree="" hidden>
             <label for="name">Nombre <small>(opcional)</small></label>
             <input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Tu nombre">
+            <div class="reply-field" hidden>
+              <label for="reply-email">Tu correo electrónico</label>
+              <input id="reply-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.es" disabled>
+            </div>
             <label for="service">Tipo de servicio</label>
             <select id="service" name="service"><option value="">Por decidir</option><option value="web">Diseño y desarrollo web</option><option value="digital">Digitalización de negocios</option><option value="ia">IA y automatización</option><option value="software">Desarrollo de software</option><option value="diseno">Diseño y multimedia</option></select>
             <p id="contact-selection" aria-live="polite" hidden></p>
@@ -808,6 +854,20 @@ function startPage() {
   const form = document.querySelector('#composer')
   const service = document.querySelector('#service')
   const status = document.querySelector('#contact-status')
+  const submit = form.querySelector('button[type="submit"]')
+  const reply = form.elements.namedItem('email')
+  const descriptionField = form.elements.namedItem('message')
+  const formId = form.dataset.formspree
+  const canSend = Boolean(formId)
+  if (canSend) {
+    form.querySelector('.reply-field').hidden = false
+    reply.disabled = false
+    reply.required = true
+    descriptionField.required = true
+    form.querySelector('label[for="message"] small').hidden = true
+    document.querySelector('#mail-hint').textContent = 'Usaré tu correo para responder a esta consulta. Formspree tramita el envío.'
+    submit.textContent = 'Enviar consulta'
+  }
   form.hidden = false
   document.querySelector('#copy-email').hidden = false
   const nav = document.querySelector('.mobile-nav')
@@ -868,9 +928,43 @@ function startPage() {
     return { subject, body }
   }
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault()
     const { subject, body } = draft()
+    if (canSend) {
+      if (submit.disabled) return
+      if (!descriptionField.value.trim()) {
+        status.textContent = 'Escribe un mensaje para enviar la consulta.'
+        descriptionField.focus()
+        return
+      }
+      submit.disabled = true
+      form.setAttribute('aria-busy', 'true')
+      status.textContent = 'Enviando consulta…'
+      try {
+        const response = await fetch('https://formspree.io/f/' + formId, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new URLSearchParams({ email: reply.value.trim(), subject, message: body }),
+          signal: AbortSignal.timeout(15000),
+        })
+        const result = await response.json()
+        if (!response.ok || result.ok !== true) throw new Error('Formspree no confirmó el envío.')
+        form.reset()
+        const selection = document.querySelector('#contact-selection')
+        selection.textContent = ''
+        selection.hidden = true
+        delete selection.dataset.idea
+        delete selection.dataset.pieces
+        status.textContent = 'Consulta enviada. Te responderé al correo que has indicado.'
+      } catch {
+        status.textContent = 'No he podido confirmar el envío. Puedes copiar la consulta o escribir a mi correo.'
+      } finally {
+        form.removeAttribute('aria-busy')
+        submit.disabled = false
+      }
+      return
+    }
     window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
     status.textContent = 'He preparado el borrador. También puedes copiarlo desde aquí.'
   })
