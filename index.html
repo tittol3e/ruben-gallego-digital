@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Rubén Gallego | Diseño web y soluciones digitales en Cádiz</title>
+  <meta name="description" content="Diseño web, digitalización, software e inteligencia artificial para particulares, autónomos y pequeños negocios de Cádiz y otras localidades.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Rubén Gallego | Diseño web y soluciones digitales en Cádiz">
+  <meta property="og:description" content="Páginas web y soluciones digitales adaptadas a tu negocio. Solicita un presupuesto personalizado sin compromiso.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rubén Gallego | Diseño web y soluciones digitales en Cádiz">
+  <meta name="twitter:description" content="Páginas web y soluciones digitales adaptadas a tu negocio.">
+  <link rel="icon" type="image/svg+xml" href="rg.svg">
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  --bg: #141414;
+  --surface: #1d1c1b;
+  --ink: #f5f3ef;
+  --muted: #aaa7a3;
+  --accent: #ff814d;
+  --line: #3d352f;
+  --mono: "Geist Mono", Consolas, monospace;
+  color: var(--ink);
+  background: var(--bg);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; line-height: 1.55; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(1320px, calc(100% - 112px)); margin-inline: auto; }
+.skip { position: absolute; z-index: 10; left: 1rem; top: 1rem; padding: .6rem; background: var(--bg); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.header { background: #161515; border-bottom: 1px solid #332c28; position: relative; z-index: 2; }
+.nav-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.nav-inner { min-height: 76px; }
+.brand { display: inline-flex; gap: .7rem; align-items: center; text-decoration: none; line-height: 1.18; }
+.brand strong, .brand small { display: block; }
+.brand small { color: var(--muted); margin-top: .25rem; font: .78rem var(--mono); }
+.desktop-nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.6rem); }
+nav a { font-size: .9rem; font-weight: 600; text-decoration: none; color: #ddd5ce; }
+nav a:hover { color: var(--accent); }
+.nav-contact { border: 1px solid #744531; padding: .66rem 1rem; border-radius: 7px; color: #ff9d72; }
+.mobile-nav { display: none; }
+.hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 22% 0%, #3b2b24, transparent 68%), #151414; }
+.workshop-light { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .75; pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(25px, 4vw, 64px); align-items: center; padding-block: clamp(52px, 6vw, 92px); }
+.eyebrow { font: 600 .85rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #ffad86; display: flex; align-items: center; gap: .65rem; }
+.eyebrow > span { width: 24px; height: 1px; background: var(--accent); flex: none; }
+.hero h1, h2 { letter-spacing: -.065em; font-weight: 800; }
+.hero h1 { font-size: clamp(2.55rem, 6.25vw, 6.15rem); line-height: .97; margin: 1.3rem 0 1.45rem; }
+.hero h1 > span { display: block; }
+.hero h1 > span:last-child, h2 span { color: var(--accent); }
+.hero h1[data-variant="software"] { font-size: clamp(2.3rem, 4.7vw, 4.75rem); }
+.rolling-segment { display: inline-block; }
+.intro { font-size: clamp(1rem, 1.45vw, 1.22rem); color: #cec5bd; max-width: 36rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.hero .actions { margin-top: 1.65rem; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: .7rem .95rem; border: 1px solid transparent; border-radius: 7px; font-size: .92rem; font-weight: 700; text-decoration: none; }
+.primary { color: #1d1511; background: var(--accent); }
+.primary:hover { background: #ffa780; }
+.secondary { color: var(--ink); border-color: #665046; background: transparent; }
+.secondary:hover { background: #332620; border-color: #bd795d; }
+.trust { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.15rem; margin-top: 1.5rem; color: #c4b8af; font-size: .86rem; }
+.trust li::before { content: "✓"; color: #ff9d72; margin-right: .32rem; }
+.trust li:has(svg)::before { display: none; }
+#trust-mark svg { color: #ff9d72; vertical-align: text-bottom; display: inline-block; margin-right: .32rem; }
+.workshop-light:not([data-lit]) { visibility: hidden; }
+.studio { border: 1px solid #5b4135; border-radius: 12px; background: #1c1918; box-shadow: 0 22px 65px #0006; min-width: 0; }
+.studio-bar { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid #634437; font: .77rem var(--mono); letter-spacing: .06em; color: #c8a99a; }
+.studio-bar span:first-child { color: #ffac84; }
+.studio-bar b { display: inline-block; width: 7px; height: 7px; background: #ff814d; border-radius: 50%; margin-right: .45rem; }
+.board { position: relative; aspect-ratio: 620 / 390; isolation: isolate; background: radial-gradient(ellipse at 31% 9%, #583b2c, transparent 75%), radial-gradient(circle, #71503c 1px, transparent 1.2px) 0 0 / 13px 13px, #2a211d; overflow: hidden; }
+.board::before { content: ""; position: absolute; inset: 8px; border: 1px solid #9a674741; pointer-events: none; }
+.piece { position: absolute; background: none; border: 0; padding: 0; filter: drop-shadow(3px 7px 5px #130905a8); transition: transform .34s cubic-bezier(.22,1,.36,1), filter .34s, opacity .34s; }
+.piece svg { display: block; width: 100%; height: 100%; }
+.piece:hover, .piece:focus-visible, .piece[aria-pressed="true"] { transform: translateY(-5%) scale(1.035); filter: drop-shadow(5px 12px 7px #130905ea) drop-shadow(0 0 4px #fb946f99); z-index: 1; opacity: 1 !important; }
+.board[data-filtered] .piece[aria-pressed="false"] { opacity: .54; }
+.piece-web { left: 5%; top: 8%; width: 55%; height: 61%; }
+.piece-movil { left: 65%; top: 8%; width: 16%; height: 41%; }
+.piece-codigo { left: 5%; top: 69%; width: 32%; height: 26%; }
+.piece-datos { left: 41%; top: 68%; width: 16%; height: 27%; }
+.piece-ia { left: 81%; top: 56%; width: 15%; height: 26%; }
+.piece-flujo { left: 60%; top: 56%; width: 19%; height: 30%; }
+.piece-diseno { left: 85%; top: 10%; width: 11%; height: 36%; }
+.piece-diseno svg { transform: rotate(90deg) scale(1.85); }
+.explorer { padding: .9rem 1rem .95rem; border-top: 1px solid #5b4135; }
+.picker-label { font-size: .91rem; font-weight: 700; margin-bottom: .55rem; }
+.picker { display: flex; flex-wrap: wrap; gap: .35rem; }
+.picker button, .dock button, .dock a { min-height: 40px; border-radius: 5px; padding: .25rem .52rem; color: #ddd0cb; background: #262120; border: 1px solid #55413a; font-size: .83rem; }
+.picker button:hover, .dock button:hover, .dock a:hover { border-color: var(--accent); }
+.picker button[aria-pressed="true"] { background: #ff895b; color: #211710; border-color: #ff895b; font-weight: 700; }
+.dock { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem; border-top: 1px solid #46352e; margin-top: .75rem; padding-top: .6rem; }
+.dock strong { font-size: .89rem; display: block; }
+.dock p { color: #c5b7b0; font-size: .83rem; margin-top: .12rem; }
+#dock-selection, #contact-selection { color: #ffae89; }
+.dock-actions { display: grid; gap: .25rem; }
+.dock a { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; text-decoration: none; color: #ffac84; }
+.section { padding-block: clamp(62px, 8vw, 110px); border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(2.35rem, 5.6vw, 5rem); line-height: 1.02; margin: .85rem 0 1.65rem; }
+.section h3 { letter-spacing: -.025em; line-height: 1.2; }
+.section p, .section dd { color: var(--muted); }
+.section .eyebrow, .section .completed { color: #ffad86; }
+.services { background: #191817; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 1.5rem; }
+.section-head h2 { margin-bottom: 0; }
+.section-head p { max-width: 30ch; padding-bottom: .25rem; }
+.service-list { border-top: 1px solid #4a3d34; }
+.service-list article { display: grid; grid-template-columns: 42px 1fr 1.55fr auto; gap: 1.1rem; align-items: center; min-height: 112px; padding-block: 1rem; border-bottom: 1px solid #4a3d34; }
+.service-icon { color: var(--accent); font-size: 1.5rem; }
+.service-list a { color: #ffad86; font-weight: 650; text-underline-offset: .26em; padding: .65rem 0; }
+.ideas { background: #241d19; }
+.ideas-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr); align-items: center; gap: clamp(1.2rem, 4vw, 4rem); }
+.ideas-grid h2 { margin-top: 0; }
+.ideas-intro { max-width: 30ch; }
+.idea-panels { display: flex; gap: .45rem; }
+.idea-card {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 clamp(44px, 4.5vw, 68px);
+  min-width: 0;
+  height: clamp(310px, 33vw, 430px);
+  padding: 0;
+  border: 1px solid #705246;
+  border-radius: 9px;
+  background: #2a211d var(--idea-image) center 53% / cover no-repeat;
+  color: var(--ink);
+  overflow: hidden;
+  transition: flex-grow .55s cubic-bezier(.22, 1, .36, 1), border-color .25s;
+}
+.idea-card[data-idea="0"] { --idea-image: url('idea-1.jpg'); }
+.idea-card[data-idea="1"] { --idea-image: url('idea-2.jpg'); }
+.idea-card[data-idea="2"] { --idea-image: url('idea-3.jpg'); }
+.idea-card[data-idea="3"] { --idea-image: url('idea-4.jpg'); }
+.idea-card[data-idea="4"] { --idea-image: url('idea-5.jpg'); }
+.idea-card::before { content: ""; position: absolute; inset: 0; background: #0e0b09a1; z-index: -1; }
+.idea-card[aria-pressed="true"] { flex-grow: 1; border-color: var(--accent); }
+.idea-card[aria-pressed="true"]::before { background: linear-gradient(0deg, #140d09f5, transparent 49%); }
+.idea-card span { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); font-weight: 700; writing-mode: vertical-rl; rotate: 180deg; }
+.idea-card[aria-pressed="true"] span { writing-mode: horizontal-tb; rotate: 0deg; width: calc(100% - 1rem); font-size: clamp(1rem, 2vw, 1.48rem); }
+.idea-detail { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1rem; align-items: start; margin-top: 1rem; }
+.idea-detail a { color: #ffb493; text-underline-offset: .25em; padding-block: .25rem; }
+@media (max-width: 760px) {
+  .ideas-grid { grid-template-columns: 1fr; }
+  .idea-panels { flex-direction: column; }
+  .idea-card { flex: 0 0 auto; width: 100%; height: 48px; transition: height .45s cubic-bezier(.22, 1, .36, 1), border-color .25s; }
+  .idea-card[aria-pressed="true"] { height: 230px; }
+  .idea-card span { writing-mode: horizontal-tb; rotate: 0deg; bottom: 50%; transform: translate(-50%, 50%); width: calc(100% - 1rem); }
+  .idea-card[aria-pressed="true"] span { bottom: 1rem; transform: translateX(-50%); }
+  .idea-detail { grid-template-columns: 1fr; }
+}
+.skill-grid, .process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.skill-grid article { padding: 1.35rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.skill-grid p, .process li p { margin-top: .5rem; }
+.more-skills { border-bottom: 1px solid var(--line); margin-top: 1rem; }
+.more-skills summary { padding: .85rem 0; color: #ffd1bd; }
+.more-skills dl { display: grid; gap: .7rem; padding-bottom: 1rem; }
+.more-skills dt { font-weight: 700; }
+.training { background: #251d19; }
+.training-grid { display: grid; grid-template-columns: 1fr 2.25fr; gap: 2rem; align-items: start; }
+.training h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 0; }
+.training .completed { margin: .65rem 0; font-weight: 700; }
+.process ol { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; gap: 1.3rem; }
+.process li { border-top: 1px solid #654336; padding-top: .9rem; }
+.process li span { display: block; font: 1rem var(--mono); color: var(--accent); margin-bottom: .6rem; }
+.contact { background: #201a17; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(1.5rem, 5vw, 5rem); }
+.contact .email { display: block; margin: 1.15rem 0 .6rem; overflow-wrap: anywhere; color: #ffb493; text-underline-offset: .25em; }
+form { display: grid; gap: .65rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #584237; border-radius: 10px; background: #181615; }
+form label { font-weight: 650; }
+form small, .form-note { color: #bdb0a9; font-weight: normal; }
+.form-note { font-size: .9rem; }
+input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #685047; border-radius: 6px; background: #25201d; color: var(--ink); padding: .6rem .7rem; }
+textarea { resize: vertical; }
+select { appearance: none; padding-right: 2rem; background: linear-gradient(45deg,transparent 50%,#ffad86 50%) right 16px center/5px 5px no-repeat, linear-gradient(135deg,#ffad86 50%,transparent 50%) right 11px center/5px 5px no-repeat, #25201d; }
+#contact-status, #email-status { margin-top: .4rem; color: #ffb493; }
+#email-fallback { margin-top: .45rem; }
+#copy-fallback { min-height: 100px; }
+footer { border-top: 1px solid var(--line); padding-block: 1.2rem; color: var(--muted); }
+footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-underline-offset: .26em; color: #e6d2c6; }
+.splash { position: fixed; z-index: 4; top: 17px; left: max(56px, calc((100vw - 1320px) / 2)); width: 39px; height: 39px; border-radius: 8px; pointer-events: none; animation: forge-mark 1.04s ease-out both; }
+@keyframes forge-mark {
+  0% { opacity: 0; filter: brightness(3) drop-shadow(0 0 16px #ff814d); transform: scale(1.45); }
+  22% { opacity: 1; }
+  72% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+@media (max-width: 1100px) {
+  .wrap { width: calc(100% - 64px); }
+  .splash { left: 32px; }
+}
+@media (max-width: 900px) {
+  .hero-grid { gap: 1.5rem; }
+  .wrap { width: calc(100% - 48px); }
+  .splash { left: 24px; }
+  .desktop-nav { gap: 1rem; }
+  .service-list article { grid-template-columns: 30px 1fr 1.5fr; gap: .6rem .9rem; }
+  .service-list a { grid-column: 3; }
+}
+@media (max-width: 760px) {
+  .nav-inner { min-height: 64px; }
+  .desktop-nav { display: none; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary { list-style: none; border-radius: 5px; border: 1px solid #6d5144; min-height: 44px; display: flex; align-items: center; justify-content: center; min-width: 70px; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav > div { position: absolute; right: 24px; top: calc(100% - 1px); display: grid; min-width: 165px; padding: .35rem; border: 1px solid #6d5144; border-radius: 7px; background: #241d19; }
+  .mobile-nav a { padding: .65rem; }
+  .hero-grid, .training-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid { gap: 1.75rem; padding-top: 2.7rem; }
+  .hero h1 { font-size: clamp(3.2rem, 10vw, 5.4rem); }
+  .hero h1[data-variant="software"] { font-size: clamp(2.5rem, 8vw, 4.7rem); }
+  .hero .actions { margin-top: 1.15rem; }
+  .trust { margin-top: 1rem; }
+  .workshop-light, .splash { display: none; }
+  .skill-grid, .process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-head { align-items: start; flex-direction: column; gap: .7rem; }
+  .section-head p { max-width: 40ch; }
+  .footer-inner { align-items: start; flex-direction: column; gap: .2rem; }
+  footer a { margin: 0 .75rem 0 0; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 36px); }
+  .mobile-nav > div { right: 18px; }
+  .studio-bar, .explorer { padding-inline: .65rem; }
+  .studio-bar { font-size: .7rem; }
+  .dock { grid-template-columns: 1fr; }
+  .dock-actions { display: flex; flex-wrap: wrap; }
+  .service-list article { grid-template-columns: 26px 1fr; }
+  .service-list p, .service-list a { grid-column: 2; }
+  .service-list a { justify-self: start; }
+  .skill-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .workshop-light, .splash { display: none; }
+}
+
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  <header class="header" id="inicio">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Rubén Gallego, inicio">
+        <img src="rg.svg" alt="" width="39" height="39">
+        <span><strong>Rubén Gallego</strong><small>Soluciones Digitales</small></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <details class="mobile-nav"><summary>Menú</summary><div>
+          <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#competencias">Competencias</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+        </div></details>
+        <div class="desktop-nav"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#competencias">Competencias</a><a href="#formacion">Formación</a><a class="nav-contact" href="#contacto">Contacto</a></div>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="workshop-light" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Desarrollo web · Software · IA</p>
+          <h1 id="hero-title"><span>Tu negocio,</span><span>al siguiente</span><span>nivel.</span></h1>
+          <p class="intro">Diseño páginas web y desarrollo soluciones digitales adaptadas a tu negocio. Te ayudo a mejorar tu presencia online, simplificar tus procesos y aprovechar la tecnología.</p>
+          <div class="actions">
+            <a class="button primary" href="#contacto">Solicitar presupuesto</a>
+            <a class="button secondary" href="#servicios">Descubrir servicios</a>
+          </div>
+          <ul class="trust"><li><span id="trust-mark" aria-hidden="true"></span>Trato directo</li><li>Soluciones a medida</li><li>Diseño adaptable</li></ul>
+        </div>
+        <div class="studio">
+          <div class="studio-bar"><span><b></b> ESTUDIO DIGITAL</span><span>CÁDIZ, ESPAÑA</span></div>
+          <div class="board" role="group" aria-label="Tablero de funcionalidades">
+            <button class="piece piece-web" type="button" data-piece="web" aria-label="Página web" aria-pressed="false">
+              <svg viewBox="0 0 330 233" aria-hidden="true">
+                <rect x="2" y="2" width="326" height="208" rx="12" fill="#171718" stroke="#817069" stroke-width="2"/>
+                <rect x="10" y="10" width="310" height="191" rx="6" fill="#242020"/>
+                <path d="M10 32h310" stroke="#655148"/>
+                <g fill="#ff814d"><circle cx="20" cy="21" r="2.8"/><circle cx="29" cy="21" r="2.8" opacity=".55"/><circle cx="38" cy="21" r="2.8" opacity=".3"/></g>
+                <rect x="114" y="17" width="101" height="8" rx="4" fill="#373132"/>
+                <rect x="21" y="43" width="288" height="103" rx="3" fill="url(#screen-light)"/>
+                <defs><linearGradient id="screen-light"><stop stop-color="#242120"/><stop offset="1" stop-color="#54312a"/></linearGradient></defs>
+                <path d="M204 132 260 52l40 78m-106 1 42-56 37 57m-54 0 42-63" fill="none" stroke="#fc9a69" stroke-width="1.5" opacity=".75"/>
+                <circle cx="281" cy="65" r="10" fill="#ff814d" opacity=".8"/>
+                <g fill="#dfd1c2"><rect x="33" y="75" width="101" height="8" rx="2"/><rect x="33" y="89" width="70" height="8" rx="2"/></g>
+                <rect x="33" y="111" width="43" height="12" rx="3" fill="#ff814d"/>
+                <g fill="#38302d"><rect x="21" y="156" width="90" height="31" rx="3"/><rect x="120" y="156" width="90" height="31" rx="3"/><rect x="219" y="156" width="90" height="31" rx="3"/></g>
+                <path d="M144 210h42l5 12h-52z" fill="#5b4b43"/><rect x="118" y="222" width="94" height="8" rx="3" fill="#817069"/>
+              </svg>
+            </button>
+            <button class="piece piece-movil" type="button" data-piece="movil" aria-label="Experiencia móvil" aria-pressed="false">
+              <svg viewBox="0 0 99 159" aria-hidden="true">
+                <rect x="4" y="2" width="91" height="155" rx="16" fill="#191818" stroke="#867168" stroke-width="2"/>
+                <rect x="10" y="9" width="79" height="141" rx="11" fill="#322723"/>
+                <rect x="36" y="13" width="27" height="5" rx="3" fill="#120f10"/>
+                <rect x="17" y="30" width="65" height="62" rx="5" fill="#a4472e"/>
+                <path d="M21 79 48 46l15 20 16-14v34H21z" fill="#ec8157"/><circle cx="63" cy="45" r="7" fill="#ffbc92"/>
+                <path d="M20 104h55m-55 10h39m-39 10h49" stroke="#c8a695" stroke-width="3" stroke-linecap="round"/><path d="M35 143h29" stroke="#e5c5b6" stroke-width="2"/>
+              </svg>
+            </button>
+            <button class="piece piece-codigo" type="button" data-piece="codigo" aria-label="Herramienta a medida" aria-pressed="false">
+              <svg viewBox="0 0 186 103" aria-hidden="true"><rect x="1" y="1" width="184" height="101" rx="9" fill="#221f21" stroke="#705d55" stroke-width="2"/><path d="M1 24h184" stroke="#5c4942"/><g fill="#cf754f"><circle cx="12" cy="13" r="2"/><circle cx="20" cy="13" r="2"/><circle cx="28" cy="13" r="2"/></g><path d="m35 47-12 11 12 11m31-22 12 11-12 11M55 42 45 74" fill="none" stroke="#ff814d" stroke-width="3"/><path d="M96 43h58m-48 12h46m-48 12h61m-69 12h33" stroke="#b19a8f" stroke-width="3" stroke-linecap="round"/></svg>
+            </button>
+            <button class="piece piece-datos" type="button" data-piece="datos" aria-label="Gestión de datos" aria-pressed="false">
+              <svg viewBox="0 0 100 104" aria-hidden="true"><rect x="1" y="1" width="98" height="102" rx="13" fill="#222021" stroke="#6e594f" stroke-width="2"/><path d="M23 31v40c0 20 54 20 54 0V31" fill="#50312a" stroke="#d98c6d" stroke-width="2"/><ellipse cx="50" cy="31" rx="27" ry="10" fill="#75503e" stroke="#f7a582" stroke-width="2"/><path d="M23 44c0 14 54 14 54 0M23 57c0 14 54 14 54 0" fill="none" stroke="#d98c6d" stroke-width="2"/></svg>
+            </button>
+            <button class="piece piece-ia" type="button" data-piece="ia" aria-label="Asistente de IA" aria-pressed="false">
+              <svg viewBox="0 0 100 103" aria-hidden="true"><rect x="1" y="1" width="98" height="101" rx="14" fill="#282023" stroke="#816056" stroke-width="2"/><path d="M50 16c2 23 10 31 33 35-23 4-31 12-33 35-4-23-12-31-34-35 22-4 30-12 34-35z" fill="#ff814d"/><path d="M50 33c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18z" fill="#662f23"/></svg>
+            </button>
+            <button class="piece piece-flujo" type="button" data-piece="flujo" aria-label="Automatización" aria-pressed="false">
+              <svg viewBox="0 0 128 124" aria-hidden="true"><rect x="1" y="1" width="126" height="122" rx="11" fill="#252022" stroke="#745b52" stroke-width="2"/><path d="M39 61h26V39h21M65 61v24h21" fill="none" stroke="#c69e8b" stroke-width="2"/><g fill="#58352d" stroke="#ff814d" stroke-width="2"><rect x="20" y="49" width="24" height="24" rx="5"/><rect x="82" y="27" width="24" height="24" rx="5"/><rect x="82" y="73" width="24" height="24" rx="5"/></g></svg>
+            </button>
+            <button class="piece piece-diseno" type="button" data-piece="diseno" aria-label="Diseño visual" aria-pressed="false">
+              <svg viewBox="0 0 170 82" aria-hidden="true"><rect x="1" y="1" width="168" height="80" rx="9" fill="#272124" stroke="#765e55" stroke-width="2"/><rect x="13" y="13" width="28" height="56" rx="4" fill="#ff814d"/><rect x="50" y="13" width="28" height="56" rx="4" fill="#ce6747"/><rect x="87" y="13" width="28" height="56" rx="4" fill="#76473d"/><rect x="124" y="13" width="28" height="56" rx="4" fill="#dabab0"/></svg>
+            </button>
+          </div>
+          <div class="explorer">
+            <p class="picker-label" id="picker-label">¿Qué necesita tu negocio?</p>
+            <div class="picker" role="group" aria-labelledby="picker-label">
+              <button type="button" data-project="todo" aria-pressed="true">Todo</button>
+              <button type="button" data-project="web" aria-pressed="false">Página web</button>
+              <button type="button" data-project="digital" aria-pressed="false">Digitalización</button>
+              <button type="button" data-project="ia" aria-pressed="false">IA y automatización</button>
+              <button type="button" data-project="software" aria-pressed="false">Software</button>
+            </div>
+            <div class="dock">
+              <div aria-live="polite"><strong id="dock-title">Empieza por lo que necesitas</strong><p id="dock-detail">Explora el estudio o marca las funcionalidades que te interesen para incluirlas en tu consulta.</p><p id="dock-selection" hidden></p></div>
+              <div class="dock-actions"><button type="button" id="reset" hidden>Restablecer</button><a href="#contacto" id="carry">Consultar</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section services" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Servicios</p>
+        <div class="section-head"><h2 id="services-title">Soluciones digitales<br>para tu negocio<span>.</span></h2><p>Desde tu primera web hasta una herramienta a medida. El alcance se ajusta a lo que tu negocio necesita.</p></div>
+        <div class="service-list">
+          <article><span class="service-icon" aria-hidden="true">▣</span><h3>Diseño y desarrollo web</h3><p>Páginas corporativas, landing pages, portafolios y webs para negocios locales. Presenta tus servicios con claridad desde cualquier dispositivo.</p><a href="#contacto" data-service="web" aria-label="Solicitar información sobre diseño y desarrollo web">Solicitar información</a></article>
+          <article><span class="service-icon" aria-hidden="true">▤</span><h3>Digitalización de negocios</h3><p>Cartas y catálogos digitales, reservas, contactos y gestión adaptada. Facilita que tus clientes encuentren la información y reduce tareas manuales.</p><a href="#contacto" data-service="digital" aria-label="Solicitar información sobre digitalización">Solicitar información</a></article>
+          <article><span class="service-icon" aria-hidden="true">✦</span><h3>IA y automatización</h3><p>Asistentes y flujos de trabajo para simplificar tareas repetitivas. Primero valoro qué merece la pena automatizar y si es viable.</p><a href="#contacto" data-service="ia" aria-label="Solicitar información sobre IA y automatización">Solicitar información</a></article>
+          <article><span class="service-icon" aria-hidden="true">⌘</span><h3>Desarrollo de software</h3><p>Aplicaciones y herramientas a medida para que puedas gestionar información y procesos desde un sitio adaptado a tu forma de trabajar.</p><a href="#contacto" data-service="software" aria-label="Solicitar información sobre desarrollo de software">Solicitar información</a></article>
+          <article><span class="service-icon" aria-hidden="true">◈</span><h3>Diseño y multimedia</h3><p>Contenido visual, edición audiovisual y recursos digitales para presentar tus productos o servicios con una imagen coherente.</p><a href="#contacto" data-service="diseno" aria-label="Solicitar información sobre diseño y multimedia">Solicitar información</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="section ideas" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap ideas-grid">
+        <div>
+          <h2 id="ideas-title">Ideas para<br>tu negocio<span>.</span></h2>
+          <p class="ideas-intro">Explora ejemplos de lo que podríamos crear para tu negocio.</p>
+        </div>
+        <div id="idea-accordion"><div class="idea-panels" role="group" aria-label="Explorar ideas" aria-describedby="ideas-title"><button type="button" class="idea-card" data-idea="0" aria-pressed="true"><span>Carta digital</span></button><button type="button" class="idea-card" data-idea="1" aria-pressed="false"><span>Catálogo online</span></button><button type="button" class="idea-card" data-idea="2" aria-pressed="false"><span>Web profesional</span></button><button type="button" class="idea-card" data-idea="3" aria-pressed="false"><span>Tareas automatizadas</span></button><button type="button" class="idea-card" data-idea="4" aria-pressed="false"><span>Gestión a medida</span></button></div><div class="idea-detail"><p id="idea-description" aria-live="polite">Una carta que tus clientes puedan abrir desde el móvil y que puedas actualizar cuando cambien los platos.</p><a id="idea-contact" href="#contacto" data-service="digital" data-idea-title="Carta digital">Consultar esta idea</a></div></div>
+      </div>
+    </section>
+    <section class="section competencies" id="competencias" aria-labelledby="skills-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Competencias digitales</p>
+        <h2 id="skills-title">Tecnología al servicio<br>de tu proyecto<span>.</span></h2>
+        <div class="skill-grid">
+          <article><h3>Programación y entornos</h3><p>Java, HTML, CSS, JavaScript, PHP, NetBeans, Eclipse y Visual Studio Code.</p></article>
+          <article><h3>Inteligencia artificial</h3><p>ChatGPT, Gemini, Copilot, Grok y DeepSeek.</p></article>
+          <article><h3>Bases de datos</h3><p>MySQL y MySQL Workbench.</p></article>
+        </div>
+        <details class="more-skills"><summary>Más competencias y herramientas</summary>
+          <dl><div><dt>Diseño gráfico y multimedia</dt><dd>Photoshop, GIMP, Final Cut Pro, Adobe Premiere, Sony Vegas e iMovie.</dd></div><div><dt>Producción de audio</dt><dd>Logic Pro, GarageBand, Ableton y FL Studio (Fruity Loops).</dd></div><div><dt>Software empresarial</dt><dd>SQLPyme y SQLConta.</dd></div><div><dt>Ofimática y nube</dt><dd>Microsoft Office (Word, Excel, PowerPoint, Outlook, Access), Apple iWork (Pages, Numbers, Keynote), Google Drive y Microsoft 365.</dd></div><div><dt>Otras capacidades</dt><dd>Creación de contenido digital y adaptación a nuevas herramientas.</dd></div></dl>
+        </details>
+      </div>
+    </section>
+    <section class="section training" id="formacion" aria-labelledby="training-title">
+      <div class="wrap training-grid">
+        <p class="eyebrow"><span></span> Formación</p>
+        <div><h2 id="training-title">Curso de Especialización en Inteligencia Artificial y Big Data</h2><p class="completed">Finalizado</p><p>La inteligencia artificial y el análisis de datos pueden ayudar a entender mejor la información del negocio y a simplificar tareas concretas.</p></div>
+      </div>
+    </section>
+    <section class="section process" aria-labelledby="process-title">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Proceso</p>
+        <h2 id="process-title">Cómo trabajo<span>.</span></h2>
+        <ol>
+          <li><span>01</span><h3>Cuéntame qué necesitas</h3><p>Escucho qué quieres resolver y para quién.</p></li>
+          <li><span>02</span><h3>Propuesta y presupuesto</h3><p>Te preparo una propuesta con el alcance y el presupuesto, sin compromiso.</p></li>
+          <li><span>03</span><h3>Desarrollo y revisión</h3><p>Desarrollo la solución y te la enseño para que puedas revisarla.</p></li>
+          <li><span>04</span><h3>Publicación y entrega</h3><p>Publico o entrego la solución según lo que hayamos acordado.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow"><span></span> Contacto</p>
+          <h2 id="contact-title">¿Hablamos de tu proyecto?</h2>
+          <p>Cuéntame qué necesitas y vemos cómo podemos hacerlo realidad.</p>
+          <a class="email" data-email href="mailto:ruben.gallegocarrera@gmail.com">ruben.gallegocarrera@gmail.com</a>
+          <button class="button secondary" id="copy-email" type="button" hidden>Copiar dirección</button>
+          <p id="email-status" role="status"></p>
+          <textarea id="email-fallback" aria-label="Dirección para copiar manualmente" readonly hidden></textarea>
+        </div>
+        <div>
+          <form id="composer" hidden>
+            <label for="name">Nombre <small>(opcional)</small></label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Tu nombre">
+            <label for="service">Tipo de servicio</label>
+            <select id="service" name="service"><option value="">Por decidir</option><option value="web">Diseño y desarrollo web</option><option value="digital">Digitalización de negocios</option><option value="ia">IA y automatización</option><option value="software">Desarrollo de software</option><option value="diseno">Diseño y multimedia</option></select>
+            <p id="contact-selection" aria-live="polite" hidden></p>
+            <label for="message">¿Qué necesitas? <small>(opcional)</small></label>
+            <textarea id="message" name="message" rows="4" maxlength="1200" placeholder="Cuéntame un poco sobre tu proyecto"></textarea>
+            <p class="form-note" id="mail-hint">«Preparar correo» abre un borrador en tu aplicación de correo. Tú decides cuándo enviarlo. Si no tienes una configurada, puedes copiar el texto.</p>
+            <div class="actions"><button class="button primary" type="submit" aria-describedby="mail-hint">Preparar correo</button><button class="button secondary" id="copy-text" type="button">Copiar consulta</button></div>
+          </form>
+          <p id="contact-status" role="status" aria-live="polite"></p>
+          <textarea id="copy-fallback" aria-label="Texto para copiar manualmente" readonly hidden></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p><strong>Rubén Gallego</strong> · Soluciones Digitales · Cádiz, España</p>
+      <div><a href="#inicio">Volver al inicio</a><a data-email href="mailto:ruben.gallegocarrera@gmail.com">Correo de contacto</a></div>
+    </div>
+  </footer>
+  <script>
+(() => {
+const email = 'ruben.gallegocarrera@gmail.com'
+
+const projects = {
+  todo: {
+    lines: ['Tu negocio,', 'al siguiente', 'nivel.'],
+    title: 'Empieza por lo que necesitas',
+    detail: 'Explora el estudio o marca las funcionalidades que te interesen para incluirlas en tu consulta.',
+    pieces: [],
+  },
+  web: {
+    lines: ['Una web', 'a tu', 'medida.'],
+    title: 'Una web que explique lo que haces',
+    detail: 'Una página de servicios, un sitio corporativo o una landing adaptable para que tus clientes te encuentren y puedan escribirte.',
+    pieces: ['web', 'movil', 'diseno'],
+  },
+  digital: {
+    lines: ['Tu negocio,', 'más fácil', 'de gestionar.'],
+    title: 'Haz más sencillo el día a día',
+    detail: 'Una carta digital, un catálogo, un sistema de reservas o una forma más clara de organizar los contactos.',
+    pieces: ['movil', 'datos', 'flujo'],
+  },
+  ia: {
+    lines: ['Menos tareas', 'repetitivas.', 'Más tiempo.'],
+    title: 'IA y automatización para tareas concretas',
+    detail: 'Podemos valorar un asistente o un flujo que conecte herramientas y reduzca tareas manuales, según la viabilidad.',
+    pieces: ['ia', 'flujo', 'datos'],
+  },
+  software: {
+    lines: ['Software', 'para tu', 'forma de trabajar.'],
+    title: 'Una herramienta que encaje con tu negocio',
+    detail: 'Una aplicación interna para organizar información, gestionar tareas o resolver un proceso que hoy haces a mano.',
+    pieces: ['codigo', 'datos', 'web'],
+  },
+}
+
+const pieces = {
+  web: 'Página web',
+  movil: 'Experiencia móvil',
+  diseno: 'Diseño visual',
+  codigo: 'Herramienta a medida',
+  datos: 'Gestión de datos',
+  ia: 'Asistente de IA',
+  flujo: 'Automatización',
+}
+
+
+const ideas = [
+  { title: 'Carta digital', service: 'digital', detail: 'Una carta que tus clientes puedan abrir desde el móvil y que puedas actualizar cuando cambien los platos.' },
+  { title: 'Catálogo online', service: 'digital', detail: 'Un escaparate digital para consultar tus productos antes de visitar la tienda o escribirte.' },
+  { title: 'Web profesional', service: 'web', detail: 'Una página que presente tus servicios, responda a las dudas habituales y facilite que te contacten.' },
+  { title: 'Tareas automatizadas', service: 'ia', detail: 'Un flujo para ordenar solicitudes o trasladar datos entre herramientas, después de valorar si es viable.' },
+  { title: 'Gestión a medida', service: 'software', detail: 'Una herramienta interna para consultar existencias, organizar encargos o centralizar información.' },
+]
+
+
+// Forge / clevision (MIT). See THIRD_PARTY_NOTICES.md.
+const VERTEX = `#version 300 es
+void main() {
+  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`
+
+/**
+ * Window light in a dark workshop. Coordinates are scaled by the shorter side, so the beam keeps its
+ * shape on a wide desktop and a tall phone alike; the beam always enters from above the top-left
+ */
+const FRAGMENT = `#version 300 es
+precision highp float;
+
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec2 uMouse;
+uniform vec3 uBase;
+uniform vec3 uLight;
+uniform float uIntensity;
+uniform float uDust;
+uniform float uGrain;
+uniform float uCursor;
+uniform float uReveal;
+
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(1.7, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  vec2 uv = frag / uRes;
+  float unit = min(uRes.x, uRes.y);
+  vec2 p = frag / unit;
+  vec2 size = uRes / unit;
+  vec2 mouse = uMouse * size;
+  float t = uTime;
+
+  // The beam: from a window above the top-left, falling down and to the right, swaying very slowly
+  float sway = sin(t * 0.07) * 0.035 + (uMouse.x - 0.5) * 0.08 * uCursor;
+  vec2 dir = normalize(vec2(0.62 + sway, -1.0));
+  vec2 origin = vec2(size.x * 0.08, size.y + 0.32);
+  vec2 d = p - origin;
+  float along = dot(d, dir);
+  float across = dot(d, vec2(-dir.y, dir.x));
+  float width = 0.2 + along * 0.24;
+  // On load the shutters open: the beam starts as a sliver and widens to full, brightening as it goes
+  float open = smoothstep(0.0, 1.0, uReveal);
+  float reach = width * mix(0.04, 1.0, open);
+  float shape = smoothstep(reach, reach * 0.3, abs(across)) * smoothstep(0.0, 0.35, along) * exp(-along * 0.5) * open;
+
+  // The window's mullion and transom leave soft shadow bars inside the light
+  float a = across / width;
+  shape *= 1.0 - 0.5 * smoothstep(0.07, 0.0, abs(a));
+  shape *= 1.0 - 0.35 * smoothstep(0.05, 0.0, abs(along - 0.85));
+
+  // Haze, shafts and dust only exist inside the light, so pixels outside it skip that work entirely
+  float beam = 0.0;
+  float dust = 0.0;
+
+  if (shape > 0.001) {
+  // Drifting haze and long shafts give the light some body
+  float haze = fbm(p * vec2(2.2, 3.0) + vec2(t * 0.03, -t * 0.045));
+  float shafts = noise(vec2(across * 13.0, t * 0.12));
+  beam = shape * (0.5 + 0.9 * haze) * (0.72 + 0.5 * shafts);
+
+  // Dust motes, seen only where the light catches them
+  for (int l = 0; l < 2; l++) {
+    float fl = float(l);
+    float scale = 22.0 + fl * 16.0;
+    vec2 q = p * scale;
+    q.y -= t * (0.35 + fl * 0.2);
+    q.x += sin(t * 0.25 + fl * 2.0 + q.y * 0.08) * 0.6;
+    vec2 id = floor(q);
+    vec2 f = fract(q) - 0.5;
+    float h = hash(id + fl * 13.1);
+    vec2 offset = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5;
+    float r = length(f - offset * 0.7);
+    float twinkle = 0.55 + 0.45 * sin(t * (0.8 + h * 2.0) + h * 30.0);
+    dust += step(0.86, h) * smoothstep(mix(0.05, 0.12, h), 0.0, r) * twinkle * (1.0 - fl * 0.35);
+  }
+  dust *= smoothstep(0.02, 0.35, shape);
+  }
+
+  // A faint warm glow follows the pointer, like a work lamp being moved
+  vec2 m = p - mouse;
+  float glow = exp(-dot(m, m) * 7.0) * uCursor;
+
+  vec3 col = uBase + uLight * (beam * uIntensity + dust * uDust * 0.5 + glow * 0.05);
+
+  // Corners fall off, and grain breaks up banding in the near-black
+  col *= mix(0.72, 1.0, smoothstep(1.25, 0.35, length((uv - 0.5) * vec2(1.2, 1.0))));
+  col += (hash(frag + fract(t * 7.3) * 91.0) - 0.5) * uGrain;
+
+  fragColor = vec4(col, 1.0);
+}`
+
+
+
+function mountLight(canvas, preference) {
+  let stop = () => {}
+  const refresh = () => {
+    stop()
+    stop = preference.matches ? startLight(canvas) : () => {}
+  }
+  preference.addEventListener('change', refresh)
+  refresh()
+}
+
+function startLight(canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' })
+  if (!gl) return () => {}
+  const program = gl.createProgram()
+  const shaders = [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].map(([kind, source]) => {
+    const shader = gl.createShader(kind)
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    return shader
+  })
+  gl.linkProgram(program)
+  shaders.forEach(shader => gl.deleteShader(shader))
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program)
+    return () => {}
+  }
+
+  gl.useProgram(program)
+  const uniform = name => gl.getUniformLocation(program, name)
+  const res = uniform('uRes')
+  const clock = uniform('uTime')
+  const mouse = uniform('uMouse')
+  const reveal = uniform('uReveal')
+  gl.uniform3f(uniform('uBase'), .078, .078, .078)
+  gl.uniform3f(uniform('uLight'), 1, .65, .45)
+  gl.uniform1f(uniform('uIntensity'), .32)
+  gl.uniform1f(uniform('uDust'), .43)
+  gl.uniform1f(uniform('uGrain'), .016)
+  gl.uniform1f(uniform('uCursor'), .32)
+
+  const hero = canvas.parentElement
+  const controller = new AbortController()
+  const { signal } = controller
+  let frame = 0
+  let time = 0
+  let last = 0
+  let visible = false
+  let x = .32
+  let y = .76
+  let targetX = x
+  let targetY = y
+
+  function draw(now) {
+    time += Math.min(now - last, 50) / 1000
+    last = now
+    x += (targetX - x) * .05
+    y += (targetY - y) * .05
+    gl.uniform1f(clock, time)
+    gl.uniform1f(reveal, Math.min(time / 1.2, 1))
+    gl.uniform2f(mouse, x, y)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    frame = requestAnimationFrame(draw)
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame)
+    frame = 0
+  }
+
+  function sync() {
+    if (!visible || document.hidden || gl.isContextLost()) {
+      pause()
+    } else if (!frame) {
+      last = performance.now()
+      frame = requestAnimationFrame(draw)
+    }
+  }
+
+  const intersection = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  })
+  intersection.observe(hero)
+  const resize = new ResizeObserver(() => {
+    const width = Math.max(1, Math.round(canvas.clientWidth * .58))
+    const height = Math.max(1, Math.round(canvas.clientHeight * .58))
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+    }
+    gl.viewport(0, 0, width, height)
+    gl.uniform2f(res, width, height)
+  })
+  resize.observe(canvas)
+
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return
+    const bounds = hero.getBoundingClientRect()
+    targetX = (event.clientX - bounds.left) / bounds.width
+    targetY = 1 - (event.clientY - bounds.top) / bounds.height
+  }, { passive: true, signal })
+  document.addEventListener('visibilitychange', sync, { signal })
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault()
+    canvas.removeAttribute('data-lit')
+    pause()
+  }, { signal })
+  let restore = () => {}
+  canvas.addEventListener('webglcontextrestored', () => {
+    dispose()
+    restore = startLight(canvas)
+  }, { signal, once: true })
+  canvas.setAttribute('data-lit', '')
+  const dispose = () => {
+    pause()
+    intersection.disconnect()
+    resize.disconnect()
+    controller.abort()
+    canvas.removeAttribute('data-lit')
+    gl.deleteProgram(program)
+  }
+  return () => {
+    dispose()
+    restore()
+  }
+}
+
+
+
+function getProject(id) {
+  return Object.hasOwn(projects, id) ? projects[id] : projects.todo
+}
+
+/**
+ * The HTML holds the readable page and the exact SVG layers. The explorer
+ * adapter keeps its controls in sync with the state owned by the entry point.
+ */
+function bindExplorer(read, update) {
+  const studio = document.querySelector('.studio')
+  const service = document.querySelector('#service')
+  const contactSelection = document.querySelector('#contact-selection')
+
+  function displayContact(project, selection = [], idea = '') {
+    service.value = project === 'todo' ? '' : project
+    contactSelection.hidden = !idea && selection.length === 0
+    contactSelection.textContent = idea ? 'Idea elegida: ' + idea : selection.length ? 'Funcionalidades elegidas: ' + selection.map(id => pieces[id]).join(', ') : ''
+    contactSelection.dataset.idea = idea
+    contactSelection.dataset.pieces = JSON.stringify(selection)
+  }
+
+  const controller = new AbortController()
+  const { signal } = controller
+  studio.addEventListener('click', (event) => {
+    const button = event.target.closest('button, a')
+    if (!button) return
+    const state = read()
+    if (button.dataset.project) {
+      const project = button.dataset.project
+      update({ project, selection: [...getProject(project).pieces] })
+    } else if (button.dataset.piece) {
+      const id = button.dataset.piece
+      const selection = state.selection.includes(id) ? state.selection.filter(item => item !== id) : [...state.selection, id]
+      update({ ...state, selection })
+    } else if (button.id === 'reset') {
+      studio.querySelector('[data-project="todo"]').focus()
+      update({ project: 'todo', selection: [] })
+    } else if (button.id === 'carry') {
+      displayContact(state.project, state.selection)
+    }
+  }, { signal })
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-service]')
+    if (link) displayContact(link.dataset.service, [], link.dataset.ideaTitle)
+  }, { signal })
+  service.addEventListener('change', () => displayContact(service.value), { signal })
+  return () => controller.abort()
+}
+
+function renderExplorer(state) {
+  const { project, selection } = state
+  const content = getProject(project)
+  document.querySelector('.board').toggleAttribute('data-filtered', project !== 'todo' || selection.length > 0)
+  document.querySelectorAll('[data-project]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.project === project))
+  })
+  document.querySelectorAll('[data-piece]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selection.includes(button.dataset.piece)))
+  })
+  document.querySelector('#dock-title').textContent = content.title
+  document.querySelector('#dock-detail').textContent = content.detail
+  const chosen = document.querySelector('#dock-selection')
+  chosen.textContent = selection.map(id => pieces[id]).join(' · ')
+  chosen.hidden = !selection.length
+  document.querySelector('#reset').hidden = project === 'todo' && !selection.length
+}
+
+function startPage() {
+  const form = document.querySelector('#composer')
+  const service = document.querySelector('#service')
+  const status = document.querySelector('#contact-status')
+  form.hidden = false
+  document.querySelector('#copy-email').hidden = false
+  const nav = document.querySelector('.mobile-nav')
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) nav.open = false
+  })
+  nav.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !nav.open) return
+    nav.open = false
+    nav.querySelector('summary').focus()
+  })
+
+  async function copy(value, message, feedback, scratch) {
+    const trigger = document.activeElement
+    scratch.hidden = true
+    feedback.textContent = ''
+    try {
+      await navigator.clipboard.writeText(value)
+      feedback.textContent = message
+    } catch {
+      scratch.value = value
+      scratch.hidden = false
+      scratch.focus()
+      scratch.select()
+      try {
+        if (document.execCommand('copy')) {
+          scratch.hidden = true
+          trigger?.focus()
+          feedback.textContent = message
+          return
+        }
+      } catch {
+        // Leave the selected text visible for copying with the keyboard.
+      }
+      feedback.textContent = 'El texto está seleccionado para que lo copies manualmente.'
+    }
+  }
+
+  function draft() {
+    const kind = service.value ? service.selectedOptions[0].textContent : ''
+    const contactData = document.querySelector('#contact-selection').dataset
+    const selected = JSON.parse(contactData.pieces ?? '[]')
+    const name = form.elements.namedItem('name').value.trim()
+    const description = form.elements.namedItem('message').value.trim()
+    const subject = kind ? 'Consulta sobre ' + kind : 'Consulta sobre un proyecto digital'
+    const body = [
+      'Hola, Rubén:',
+      '',
+      'Me gustaría pedir información sobre un proyecto digital.',
+      ...(kind ? ['Servicio: ' + kind] : []),
+      ...(contactData.idea ? ['Idea: ' + contactData.idea] : []),
+      ...(selected.length ? ['Funcionalidades: ' + selected.map(id => pieces[id]).join(', ')] : []),
+      ...(description ? ['', description] : []),
+      '',
+      'Gracias' + (name ? ',' : '.'),
+      ...(name ? [name] : []),
+    ].join('\r\n')
+    return { subject, body }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    const { subject, body } = draft()
+    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+    status.textContent = 'He preparado el borrador. También puedes copiarlo desde aquí.'
+  })
+  document.querySelector('#copy-email').addEventListener('click', () => copy(
+    email, 'Dirección copiada.', document.querySelector('#email-status'), document.querySelector('#email-fallback'),
+  ))
+  document.querySelector('#copy-text').addEventListener('click', () => {
+    const { subject, body } = draft()
+    copy('Para: ' + email + '\r\nAsunto: ' + subject + '\r\n\r\n' + body,
+      'Consulta copiada.', status, document.querySelector('#copy-fallback'))
+  })
+
+  const effects = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)')
+  function runEffects() {
+    if (!effects.matches) return
+    try {
+      if (!sessionStorage.getItem('rg-marca')) {
+        sessionStorage.setItem('rg-marca', '1')
+        const mark = document.querySelector('.brand img').cloneNode()
+        mark.className = 'splash'
+        mark.setAttribute('aria-hidden', 'true')
+        document.body.append(mark)
+        setTimeout(() => mark.remove(), 1100)
+      }
+    } catch {
+      // A private session may block storage.
+    }
+  }
+  runEffects()
+  mountLight(document.querySelector('.workshop-light'), effects)
+}
+
+
+
+let state = { project: 'todo', selection: [] }
+const heading = document.querySelector('#hero-title')
+bindExplorer(() => state, next => {
+  const changed = state.project !== next.project
+  state = next
+  renderExplorer(state)
+  if (!changed) return
+  heading.dataset.variant = state.project
+  const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)').matches
+  heading.querySelectorAll('span').forEach((line, index) => {
+    line.textContent = getProject(state.project).lines[index]
+    if (motionAllowed) line.animate([{ opacity: 0, transform: 'translateY(.27em)' }, { opacity: 1, transform: 'translateY(0)' }], {
+      delay: index * 35, duration: 220, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards',
+    })
+  })
+})
+startPage()
+
+const ideaCards = document.querySelectorAll('.idea-card')
+const ideaDescription = document.querySelector('#idea-description')
+const ideaContact = document.querySelector('#idea-contact')
+ideaCards.forEach((button, index) => {
+  function selectIdea() {
+    if (button.getAttribute('aria-pressed') === 'true') return
+    ideaCards.forEach(card => card.setAttribute('aria-pressed', String(card === button)))
+    ideaDescription.textContent = ideas[index].detail
+    ideaContact.dataset.service = ideas[index].service
+    ideaContact.dataset.ideaTitle = ideas[index].title
+  }
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') selectIdea()
+  })
+  button.addEventListener('click', selectIdea)
+})
+
+
+})()
+</script>
+</body>
+</html>
+
