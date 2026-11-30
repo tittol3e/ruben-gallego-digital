@@ -117,6 +117,21 @@ nav a:hover { color: var(--accent); }
 .service-list article { display: grid; grid-template-columns: 42px 1fr 1.55fr auto; gap: 1.1rem; align-items: center; min-height: 112px; padding-block: 1rem; border-bottom: 1px solid #4a3d34; }
 .service-icon { color: var(--accent); font-size: 1.5rem; }
 .service-list a { color: #ffad86; font-weight: 650; text-underline-offset: .26em; padding: .65rem 0; }
+.wipe-section { padding: clamp(28px, 5vw, 65px) 0; background: #181615; border-top: 1px solid var(--line); }
+.wipe { position: relative; isolation: isolate; overflow: hidden; height: clamp(275px, 30vw, 405px); border-radius: 14px; border: 1px solid #594337; }
+.wipe-face { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; gap: .9rem; padding: clamp(28px, 5vw, 64px) 1rem 0; text-align: center; }
+.wipe-light { color: #201713; background: #f1e4d7; }
+.wipe-dark { color: #f9f4ef; background: #251b17; clip-path: polygon(44% 0,100% 0,100% 100%,34% 100%); }
+.wipe-face p { font: 600 .84rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.wipe-face h2, .wipe-heading { margin: 0; font-size: clamp(2.35rem, 6.5vw, 6.4rem); line-height: .93; font-weight: 850; letter-spacing: -.065em; }
+.wipe-light h2 span { color: #a34324; }
+.wipe-heading span { color: var(--accent); }
+.wipe-cord { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wipe-charm { position: absolute; top: 68%; left: 36%; translate: -50% 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid #7b4027; background: linear-gradient(145deg,#ffd1b0,#f57942 65%,#b75030); box-shadow: 0 8px 18px #150b08a0; color: #27130d; font: 800 1rem var(--mono); transform-origin: 50% 0; touch-action: none; cursor: grab; }
+.wipe-charm:active { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  .wipe-dark, .wipe-cord, .wipe-charm { display: none; }
+}
 .ideas { background: #241d19; }
 .ideas-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr); align-items: center; gap: clamp(1.2rem, 4vw, 4rem); }
 .ideas-grid h2 { margin-top: 0; }
@@ -189,6 +204,11 @@ form small, .form-note { color: #bdb0a9; font-weight: normal; }
 .form-note { font-size: .9rem; }
 input, select, textarea { width: 100%; min-height: 46px; border: 1px solid #685047; border-radius: 6px; background: #25201d; color: var(--ink); padding: .6rem .7rem; }
 textarea { resize: vertical; }
+.prompt-input { overflow: hidden; border: 1px solid #685047; border-radius: 17px; background: #25201d; transition: border-color .18s, box-shadow .18s; }
+.prompt-input:focus-within { border-color: #ec956e; box-shadow: 0 0 0 2px #ff814d35; }
+.prompt-input textarea { display: block; border: 0; border-radius: 0; background: none; min-height: 82px; padding: .85rem .95rem; resize: none; }
+.prompt-input textarea:focus-visible { outline: none; }
+.prompt-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; padding: .55rem .95rem .7rem; color: #cbb7ac; font: .77rem var(--mono); }
 select { appearance: none; padding-right: 2rem; background: linear-gradient(45deg,transparent 50%,#ffad86 50%) right 16px center/5px 5px no-repeat, linear-gradient(135deg,#ffad86 50%,transparent 50%) right 11px center/5px 5px no-repeat, #25201d; }
 #contact-status, #email-status { margin-top: .4rem; color: #ffb493; }
 #email-fallback { margin-top: .45rem; }
@@ -356,6 +376,22 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
         </div>
       </div>
     </section>
+    <section class="wipe-section" aria-labelledby="wipe-title">
+      <div class="wrap">
+        <div class="wipe" id="pendulum">
+          <div class="wipe-face wipe-light">
+            <p>De la idea a la práctica</p>
+            <h2 id="wipe-title">Una solución<br>a tu medida<span>.</span></h2>
+          </div>
+          <div class="wipe-face wipe-dark" aria-hidden="true">
+            <p>De la idea a la práctica</p>
+            <div class="wipe-heading">¿Qué quieres<br>resolver<span>?</span></div>
+          </div>
+          <svg class="wipe-cord" aria-hidden="true"><line stroke="#a46a51" stroke-width="2" /></svg>
+          <button class="wipe-charm" type="button" aria-label="Mover el péndulo. Usa las flechas izquierda y derecha.">RG</button>
+        </div>
+      </div>
+    </section>
     <section class="section services" id="servicios" aria-labelledby="services-title">
       <div class="wrap">
         <p class="eyebrow"><span></span> Servicios</p>
@@ -458,7 +494,10 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
             <select id="service" name="service"><option value="">Por decidir</option><option value="web">Diseño y desarrollo web</option><option value="digital">Digitalización de negocios</option><option value="ia">IA y automatización</option><option value="software">Desarrollo de software</option><option value="diseno">Diseño y multimedia</option></select>
             <p id="contact-selection" aria-live="polite" hidden></p>
             <label for="message">¿Qué necesitas? <small>(opcional)</small></label>
-            <textarea id="message" name="message" rows="4" maxlength="1200" placeholder="Cuéntame un poco sobre tu proyecto"></textarea>
+            <div class="prompt-input" id="prompt-input">
+              <textarea id="message" name="message" rows="3" maxlength="1200" placeholder="Por ejemplo, quiero una web para presentar mis servicios y recibir consultas."></textarea>
+              <div class="prompt-tools"><span>Mensaje del proyecto</span><output for="message" aria-hidden="true">0 / 1200</output></div>
+            </div>
             <p class="form-note" id="mail-hint">«Preparar correo» abre un borrador en tu aplicación de correo. Tú decides cuándo enviarlo. Si no tienes una configurada, puedes copiar el texto.</p>
             <div class="actions"><button class="button primary" type="submit" aria-describedby="mail-hint">Preparar correo</button><button class="button secondary" id="copy-text" type="button">Copiar consulta</button></div>
           </form>
@@ -474,6 +513,7 @@ footer a { display: inline-block; padding: .45rem 0; margin-left: 1rem; text-und
       <div><a href="#inicio">Volver al inicio</a><a data-email href="mailto:ruben.gallegocarrera@gmail.com">Correo de contacto</a></div>
     </div>
   </footer>
+  <div id="enhancements"></div>
   <script>
 (() => {
 const email = 'ruben.gallegocarrera@gmail.com'
@@ -998,6 +1038,189 @@ function startPage() {
 }
 
 
+const step = 1 / 240
+
+function wipePolygon(width, height, top, bottom) {
+  const corners = [[0, 0], [width, 0], [width, height], [0, height]]
+  const side = ([x, y]) => x - (top + (bottom - top) * y / height)
+  const points = []
+  for (let i = 0; i < corners.length; i++) {
+    const a = corners[i]
+    const b = corners[(i + 1) % corners.length]
+    const da = side(a)
+    const db = side(b)
+    if (da >= 0) points.push(a)
+    if ((da >= 0) !== (db >= 0)) {
+      const t = da / (da - db)
+      points.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])
+    }
+  }
+  return points.length ? 'polygon(' + points.map(([x, y]) => x.toFixed(1) + 'px ' + y.toFixed(1) + 'px').join(',') + ')' : 'polygon(0 0,0 0,0 0)'
+}
+
+function bindPendulum(root) {
+  const face = root.querySelector('.wipe-dark')
+  const cord = root.querySelector('line')
+  const charm = root.querySelector('.wipe-charm')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const events = new AbortController()
+  const { signal } = events
+  let visible = false
+  let running = 0
+  let last = 0
+  let remainder = 0
+  let angle = -.24
+  let speed = .4
+  let ring = angle
+  let ringSpeed = 0
+  let target = null
+  let pointer = null
+  let bounds
+
+  function geometry() {
+    const w = root.clientWidth
+    const h = root.clientHeight
+    return { w, h, x: w / 2, y: -Math.max(w * .55, h * .72) }
+  }
+
+  function paint() {
+    const { w, h, x, y } = bounds
+    if (!w || !h) return
+    const lean = motion.matches ? -.12 : angle
+    const top = x - y * Math.tan(lean)
+    const bottom = x + (h - y) * Math.tan(lean)
+    face.style.clipPath = wipePolygon(w, h, top, bottom)
+    const length = h * .72 - y
+    const endX = x + Math.sin(lean) * length
+    const endY = y + Math.cos(lean) * length
+    cord.setAttribute('x1', x)
+    cord.setAttribute('y1', y)
+    cord.setAttribute('x2', endX)
+    cord.setAttribute('y2', endY)
+    charm.style.left = endX + 'px'
+    charm.style.top = endY + 'px'
+    charm.style.rotate = (motion.matches ? 0 : -ring) + 'rad'
+  }
+
+  function tick(now) {
+    remainder += Math.min(.04, (now - last) / 1000)
+    last = now
+    while (remainder >= step) {
+      const amplitude = Math.hypot(angle, speed / 2.1)
+      const pump = speed * Math.max(-1, Math.min(.85, (.25 - amplitude) * 9))
+      const acceleration = target === null ? -4.6 * Math.sin(angle) - .23 * speed + pump :
+        62 * (target - angle) - 15 * speed
+      const lag = ring - angle
+      const ringAcceleration = -44 * lag - 6 * (ringSpeed - speed) - .82 * acceleration * Math.cos(lag)
+      speed += acceleration * step
+      ringSpeed += ringAcceleration * step
+      angle += speed * step
+      ring += ringSpeed * step
+      remainder -= step
+    }
+    paint()
+    running = requestAnimationFrame(tick)
+  }
+
+  function sync() {
+    if (!visible || document.hidden || motion.matches) {
+      cancelAnimationFrame(running)
+      running = 0
+      if (motion.matches) paint()
+    } else if (!running) {
+      last = performance.now()
+      running = requestAnimationFrame(tick)
+    }
+  }
+
+  function dragAngle(event) {
+    const rect = root.getBoundingClientRect()
+    const { x, y } = bounds
+    return Math.max(-.37, Math.min(.37, Math.atan2(event.clientX - rect.left - x, event.clientY - rect.top - y)))
+  }
+
+  charm.addEventListener('pointerdown', event => {
+    if (motion.matches || !event.isPrimary || event.button !== 0) return
+    pointer = { id: event.pointerId, start: event.clientX, time: performance.now() }
+    target = dragAngle(event)
+    charm.setPointerCapture(event.pointerId)
+  }, { signal })
+  charm.addEventListener('pointermove', event => {
+    if (pointer?.id === event.pointerId) target = dragAngle(event)
+  }, { signal })
+  function release(event) {
+    if (pointer?.id !== event.pointerId) return
+    if (event.type === 'pointerup') {
+      const moved = event.clientX - pointer.start
+      speed += Math.abs(moved) < 5 ? (speed < 0 ? -.55 : .55) :
+        Math.max(-1.1, Math.min(1.1, moved / Math.max(80, performance.now() - pointer.time)))
+    }
+    pointer = null
+    target = null
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) charm.addEventListener(type, release, { signal })
+  charm.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(event.key)) return
+    event.preventDefault()
+    if (!motion.matches) speed += event.key === 'ArrowLeft' ? -.6 : .6
+  }, { signal })
+
+  const intersection = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  })
+  function measure() {
+    bounds = geometry()
+    paint()
+  }
+  const resize = new ResizeObserver(measure)
+  intersection.observe(root)
+  resize.observe(root)
+  document.addEventListener('visibilitychange', sync, { signal })
+  motion.addEventListener('change', sync, { signal })
+  measure()
+
+  return () => {
+    intersection.disconnect()
+    resize.disconnect()
+    events.abort()
+    cancelAnimationFrame(running)
+  }
+}
+
+
+function bindPromptInput(root) {
+  const field = root.querySelector('textarea')
+  const count = root.querySelector('output')
+  const events = new AbortController()
+  const { signal } = events
+  function update() {
+    field.style.height = '0px'
+    field.style.height = Math.min(224, field.scrollHeight + 2) + 'px'
+    count.value = field.value.length + ' / ' + field.maxLength
+  }
+  field.addEventListener('input', update, { signal })
+  field.addEventListener('focus', update, { signal })
+  field.addEventListener('keydown', event => {
+    if (event.isComposing || event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return
+    event.preventDefault()
+    field.form.requestSubmit()
+  }, { signal })
+  field.form.addEventListener('reset', () => requestAnimationFrame(update), { signal })
+  let previousWidth = 0
+  const observer = new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === previousWidth) return
+    previousWidth = entry.contentRect.width
+    update()
+  })
+  observer.observe(root)
+  return () => {
+    events.abort()
+    observer.disconnect()
+  }
+}
+
+
 
 let state = { project: 'todo', selection: [] }
 const heading = document.querySelector('#hero-title')
@@ -1016,6 +1239,8 @@ bindExplorer(() => state, next => {
   })
 })
 startPage()
+bindPendulum(document.querySelector('#pendulum'))
+bindPromptInput(document.querySelector('#prompt-input'))
 
 const ideaCards = document.querySelectorAll('.idea-card')
 const ideaDescription = document.querySelector('#idea-description')
