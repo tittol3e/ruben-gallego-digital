@@ -17,7 +17,8 @@
   <style>
 :root {
   color-scheme: dark;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  --heading-font: Inter, "Segoe UI", Arial, sans-serif;
   --bg: #141414;
   --surface: #1d1c1b;
   --ink: #f5f3ef;
@@ -32,6 +33,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; line-height: 1.55; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, .wipe-heading { font-family: var(--heading-font); }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; }
 button, summary { cursor: pointer; }
